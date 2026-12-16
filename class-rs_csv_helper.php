@@ -15,7 +15,7 @@ class RS_CSV_Helper {
 	}
 
 	public function fgetcsv($handle, $length = 0) {
-		return fgetcsv($handle, $length, self::DELIMITER);
+		return fgetcsv($handle, $length, self::DELIMITER, '"', '\\');
 	}
 
 	public function fclose($fp) {
