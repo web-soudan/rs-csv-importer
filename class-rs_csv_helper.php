@@ -11,7 +11,15 @@ class RS_CSV_Helper {
 
 	// File utility functions
 	public function fopen($filename, $mode='r') {
-		return fopen($filename, $mode);
+		$handle = fopen($filename, $mode);
+		if (false !== $handle && ('r' === $mode || 'rb' === $mode)) {
+			// A BOM before the opening quote prevents fgetcsv from recognizing the enclosure.
+			$meta = stream_get_meta_data($handle);
+			if ($meta['seekable'] && "\xEF\xBB\xBF" !== fread($handle, 3)) {
+				rewind($handle);
+			}
+		}
+		return $handle;
 	}
 
 	public function fgetcsv($handle, $length = 0) {
